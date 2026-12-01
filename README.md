@@ -1,14 +1,16 @@
+[![arckhe-timesmkt2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-timesmkt2/)
+
 # ITAGMKT v4.2.6
 
-**ARCKHÉ Time de Agentes de Marketing** â€” sistema de automacao de conteudo para marketing digital usando agentes de IA coordenados por um bot Telegram.
+**ARCKHÉ AI Time de Agentes de Marketing** — sistema de automacao de conteudo para marketing digital usando agentes de IA coordenados por um bot Telegram.
 
-O sistema pesquisa, cria narrativa, gera imagens, produz videos, adapta copy para cada plataforma e publica â€” tudo automatizado com aprovacoes humanas em cada etapa.
+O sistema pesquisa, cria narrativa, gera imagens, produz videos, adapta copy para cada plataforma e publica — tudo automatizado com aprovacoes humanas em cada etapa.
 
 > Documentacao tecnica completa em [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
-## Pipeline â€” 5 Estagios
+## Pipeline — 5 Estagios
 
 ```
 Usuario define campanha no Telegram
@@ -25,7 +27,7 @@ Usuario define campanha no Telegram
     |
     v
 [Stage 3] Video
-    Video Quick (default, 10-20s) + Video Pro (sob demanda, 30-60s) â€” independentes, podem rodar juntos
+    Video Quick (default, 10-20s) + Video Pro (sob demanda, 30-60s) — independentes, podem rodar juntos
     >>> aprovacao 3 (video + selecao de plataformas)
     |
     v
@@ -66,10 +68,10 @@ Usuario define campanha no Telegram
 
 | Componente | Papel |
 |---|---|
-| **Bot Telegram** (`telegram/bot.js`) | Controlador â€” recebe instrucoes, gerencia aprovacoes, avanca etapas |
+| **Bot Telegram** (`telegram/bot.js`) | Controlador — recebe instrucoes, gerencia aprovacoes, avanca etapas |
 | **Orchestrator** (`pipeline/orchestrator.js`) | Enfileira jobs no BullMQ por etapa |
 | **Worker** (`pipeline/worker.js`) | Executa agentes via Claude CLI |
-| **Agentes** | Especialistas â€” cada um le seu SKILL.md + knowledge files |
+| **Agentes** | Especialistas — cada um le seu SKILL.md + knowledge files |
 | **Agente Revisor** | Aprovador automatico (modo "agente") |
 
 Cada agente roda como subprocess Claude (`claude -p <prompt> --dangerously-skip-permissions`). O bot spawna o worker, escuta sinais no stdout e avanca o pipeline.
@@ -100,15 +102,15 @@ Configurar via `/modos <etapa> <modo>` no Telegram ou no payload.
 
 | Valor | Alias | Comportamento |
 |---|---|---|
-| `api` | â€” | Provider de IA do .env (IMAGE_PROVIDER) ou do payload |
+| `api` | — | Provider de IA do .env (IMAGE_PROVIDER) ou do payload |
 | `free` | `gratis` | Banco de imagens gratis (FREE_IMAGE_PROVIDER: pexels, unsplash, pixabay) |
 | `brand` | `marca` | Imagens de assets/ e imgs/ do projeto |
 | `folder` | `pasta` | Pasta especifica via image_folder no payload |
 
 Classificacao automatica:
-- **banner** â€” imagem com texto/logo (nunca recorta, so letterbox)
-- **clip** â€” arquivo de video (usa direto como fonte)
-- **raw** â€” foto limpa (aplica Ken Burns: zoom, pan, drift)
+- **banner** — imagem com texto/logo (nunca recorta, so letterbox)
+- **clip** — arquivo de video (usa direto como fonte)
+- **raw** — foto limpa (aplica Ken Burns: zoom, pan, drift)
 
 ---
 
@@ -116,7 +118,7 @@ Classificacao automatica:
 
 | | Quick (default) | Pro (sob demanda) |
 |---|---|---|
-| Relacao | Independentes â€” podem rodar juntos na mesma campanha | Independentes â€” podem rodar juntos na mesma campanha |
+| Relacao | Independentes — podem rodar juntos na mesma campanha | Independentes — podem rodar juntos na mesma campanha |
 | Trigger | Sempre roda (skip_video para pular) | `video_mode: 'pro'` no payload |
 | Duracao | 10-20s | 30-60s |
 | Imagens | Usa PNGs do Designer (ads/) | Gera proprias (API/brand/free) |
@@ -134,10 +136,10 @@ Agentes de plataforma (Stage 4) adaptam a narrativa para cada rede. So rodam as 
 |---|---|---|---|
 | Instagram | carousel 1:1 + stories 9:16 | reels 9:16 | caption + hashtags |
 | YouTube | thumbnail 16:9 | video 16:9 + shorts 9:16 | titulo + descricao + tags |
-| TikTok | â€” | video 9:16 | caption curto |
+| TikTok | — | video 9:16 | caption curto |
 | Facebook | feed 1:1/16:9 + stories 9:16 | video 16:9 + reels 9:16 | post longo |
-| Threads | opcional | â€” | post 500 chars |
-| LinkedIn | 1200x627 | â€” | post profissional |
+| Threads | opcional | — | post 500 chars |
+| LinkedIn | 1200x627 | — | post profissional |
 
 Cada agente pode pedir retrabalho (`rework_needed`, `video_format_request`) se o formato visual nao atende.
 
@@ -147,9 +149,9 @@ Cada agente pode pedir retrabalho (`rework_needed`, `video_format_request`) se o
 
 O Distribution Agent tem 3 responsabilidades:
 
-1. **Guardar** â€” upload midia para Supabase, gera `media_urls.json`
-2. **Agendar** â€” monta calendario unificado, gera Publish MD
-3. **Publicar** â€” detecta APIs no .env, publica ou marca como manual
+1. **Guardar** — upload midia para Supabase, gera `media_urls.json`
+2. **Agendar** — monta calendario unificado, gera Publish MD
+3. **Publicar** — detecta APIs no .env, publica ou marca como manual
 
 A publicacao so executa quando o usuario referencia o Publish MD pelo nome.
 
@@ -231,9 +233,9 @@ Verificar: `npm run media:status`
 ## Regras de Texto sobre Imagens
 
 1. **Analisar a imagem antes** de posicionar texto
-2. **Nunca cobrir rostos** â€” texto so em areas livres
-3. **Texto deve caber no frame** â€” padding 40px, overflow hidden
-4. **Gradientes localizados** â€” so na zona do texto, opacidade 0.4-0.7
+2. **Nunca cobrir rostos** — texto so em areas livres
+3. **Texto deve caber no frame** — padding 40px, overflow hidden
+4. **Gradientes localizados** — so na zona do texto, opacidade 0.4-0.7
 
 | Imagem com... | Onde colocar texto |
 |---|---|
@@ -262,51 +264,51 @@ Configuracao:
 
 ```
 itagmkt/
-â”œâ”€â”€ prj/                             # Projetos (um por cliente/marca)
-â”‚   â””â”€â”€ <projeto>/
-â”‚       â”œâ”€â”€ assets/                  # Fotos e midia da marca
-â”‚       â”œâ”€â”€ imgs/                    # Imagens de campanha
-â”‚       â”‚   â””â”€â”€ banners/             # Banners (nunca recortados)
-â”‚       â”œâ”€â”€ knowledge/               # brand_identity.md, product_campaign.md, platform_guidelines.md
-â”‚       â””â”€â”€ outputs/
-â”‚           â””â”€â”€ <campanha>/
-â”‚               â”œâ”€â”€ creative/        # creative_brief.json/.md
-â”‚               â”œâ”€â”€ copy/            # narrative.json/.md
-â”‚               â”œâ”€â”€ ads/             # layout.json, HTMLs, PNGs
-â”‚               â”œâ”€â”€ video/           # scene plans, MP4s
-â”‚               â”œâ”€â”€ platforms/       # instagram.json, youtube.json, etc.
-â”‚               â”œâ”€â”€ audio/           # narracoes geradas
-â”‚               â”œâ”€â”€ imgs/            # imagens geradas via API
-â”‚               â”œâ”€â”€ logs/            # log por agente
-â”‚               â”œâ”€â”€ media_urls.json  # URLs publicas do Supabase
-â”‚               â””â”€â”€ Publish *.md     # guia de publicacao
-â”‚
-â”œâ”€â”€ pipeline/
-â”‚   â”œâ”€â”€ orchestrator.js              # Enfileira jobs no BullMQ (5 stages)
-â”‚   â”œâ”€â”€ worker.js                    # Executa agentes via Claude CLI
-â”‚   â”œâ”€â”€ render-video-ffmpeg.js       # Renderiza video com ffmpeg
-â”‚   â”œâ”€â”€ render-video.js              # Renderiza video com Remotion (qualidade profissional)
-â”‚   â”œâ”€â”€ generate-image-kie.js        # Geracao de imagens via KIE API
-â”‚   â”œâ”€â”€ generate-image-pollinations.js # Geracao de imagens via Pollinations
-â”‚   â”œâ”€â”€ generate-audio.js            # Narracao via ElevenLabs
-â”‚   â”œâ”€â”€ supabase-upload.js           # Upload para Supabase Storage
-â”‚   â”œâ”€â”€ publish_now.js               # Publicacao generica em todas as plataformas
-â”‚   â”œâ”€â”€ queues.js / redis.js         # Configuracao BullMQ + Redis
-â”‚   â””â”€â”€ payloads/                    # JSONs de campanha de exemplo
-â”‚
-â”œâ”€â”€ telegram/
-â”‚   â”œâ”€â”€ bot.js                       # Comandos, fluxo, aprovacoes
-â”‚   â”œâ”€â”€ session.js                   # Sessao por chat
-â”‚   â”œâ”€â”€ formatter.js                 # Formatacao de mensagens
-â”‚   â”œâ”€â”€ media.js                     # Envio de midia
-â”‚   â””â”€â”€ config.js                    # Configuracao
-â”‚
-â”œâ”€â”€ skills/                          # Specs dos agentes (SKILL.md cada)
-â”œâ”€â”€ media/                           # Modulo multi-provider
-â”œâ”€â”€ remotion-ad/                     # Projeto Remotion
-â”œâ”€â”€ doc/                             # Documentacao
-â”œâ”€â”€ .env.example                     # Template de variaveis
-â””â”€â”€ CLAUDE.md                        # Documentacao tecnica da arquitetura
+├── prj/                             # Projetos (um por cliente/marca)
+│   └── <projeto>/
+│       ├── assets/                  # Fotos e midia da marca
+│       ├── imgs/                    # Imagens de campanha
+│       │   └── banners/             # Banners (nunca recortados)
+│       ├── knowledge/               # brand_identity.md, product_campaign.md, platform_guidelines.md
+│       └── outputs/
+│           └── <campanha>/
+│               ├── creative/        # creative_brief.json/.md
+│               ├── copy/            # narrative.json/.md
+│               ├── ads/             # layout.json, HTMLs, PNGs
+│               ├── video/           # scene plans, MP4s
+│               ├── platforms/       # instagram.json, youtube.json, etc.
+│               ├── audio/           # narracoes geradas
+│               ├── imgs/            # imagens geradas via API
+│               ├── logs/            # log por agente
+│               ├── media_urls.json  # URLs publicas do Supabase
+│               └── Publish *.md     # guia de publicacao
+│
+├── pipeline/
+│   ├── orchestrator.js              # Enfileira jobs no BullMQ (5 stages)
+│   ├── worker.js                    # Executa agentes via Claude CLI
+│   ├── render-video-ffmpeg.js       # Renderiza video com ffmpeg
+│   ├── render-video.js              # Renderiza video com Remotion (qualidade profissional)
+│   ├── generate-image-kie.js        # Geracao de imagens via KIE API
+│   ├── generate-image-pollinations.js # Geracao de imagens via Pollinations
+│   ├── generate-audio.js            # Narracao via ElevenLabs
+│   ├── supabase-upload.js           # Upload para Supabase Storage
+│   ├── publish_now.js               # Publicacao generica em todas as plataformas
+│   ├── queues.js / redis.js         # Configuracao BullMQ + Redis
+│   └── payloads/                    # JSONs de campanha de exemplo
+│
+├── telegram/
+│   ├── bot.js                       # Comandos, fluxo, aprovacoes
+│   ├── session.js                   # Sessao por chat
+│   ├── formatter.js                 # Formatacao de mensagens
+│   ├── media.js                     # Envio de midia
+│   └── config.js                    # Configuracao
+│
+├── skills/                          # Specs dos agentes (SKILL.md cada)
+├── media/                           # Modulo multi-provider
+├── remotion-ad/                     # Projeto Remotion
+├── doc/                             # Documentacao
+├── .env.example                     # Template de variaveis
+└── CLAUDE.md                        # Documentacao tecnica da arquitetura
 ```
 
 ---
@@ -387,10 +389,10 @@ Depois no Telegram: `/campanha minha_campanha`
 ### 5. Rodar pipeline manualmente
 
 ```bash
-# Terminal 1 â€” worker
+# Terminal 1 — worker
 node pipeline/worker.js
 
-# Terminal 2 â€” enfileirar
+# Terminal 2 — enfileirar
 node pipeline/orchestrator.js --file pipeline/payloads/coldbrew_demo.json
 ```
 
@@ -398,10 +400,10 @@ node pipeline/orchestrator.js --file pipeline/payloads/coldbrew_demo.json
 
 ```bash
 # Dry run (sem publicar de verdade)
-node pipeline/publish_now.js prj/ARCKHÉ/outputs/pascoa_2026-04-20 --dry-run
+node pipeline/publish_now.js prj/arckhe/outputs/pascoa_2026-04-20 --dry-run
 
 # Publicar
-node pipeline/publish_now.js prj/ARCKHÉ/outputs/pascoa_2026-04-20
+node pipeline/publish_now.js prj/arckhe/outputs/pascoa_2026-04-20
 ```
 
 ### 7. Ver providers ativos
@@ -436,8 +438,4 @@ npm run media:status
 | [doc/pipeline-aprovacoes.md](doc/pipeline-aprovacoes.md) | Pipeline e fluxo de aprovacoes |
 | [doc/agentes-criacao.md](doc/agentes-criacao.md) | Agentes de criacao (stages 1-3) |
 | [doc/agentes-distribuicao.md](doc/agentes-distribuicao.md) | Agentes de plataforma e distribuicao (stages 4-5) |
-| [skills/video-art-direction/SKILL.md](skills/video-art-direction/SKILL.md) | Video Art Direction â€” 12 presets de estilo visual |
-
----
-
-Projeto  - ARCKHÉe
+| [skills/video-art-direction/SKILL.md](skills/video-art-direction/SKILL.md) | Video Art Direction — 12 presets de estilo visual |
