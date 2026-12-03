@@ -48,7 +48,7 @@ Ler `brand_identity.md` e o `campaign_brief`. Cruzar:
 - Transições: `crossfade` 0.5s suave ao longo de todo o vídeo
 - Duraçêo média por cena: 3.5–5s
 - Movimento dominante: pan_right moderate (narrativa de progressêo)
-- Exemplo de marca: ARCKHÉ CLUB, tutoriais, trilhas de aprendizado
+- Exemplo de marca: ARCKHÉ AI, tutoriais, trilhas de aprendizado
 
 ---
 
