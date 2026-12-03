@@ -127,7 +127,7 @@ Toda comunicaçêo da ARCKHÉ orbita esses três pilares:
 
 ### Hashtags Primárias (identidade)
 ```
-#ARCKHÉ #linnoff88-dev #ARCKHÉclub #ARCKHÉvip
+#ARCKHÉ #linnoff88-dev #ARCKHÉ AI #ARCKHÉvip
 ```
 
 ### Hashtags de Tema Principal
