@@ -467,7 +467,7 @@ Para o contexto ARCKHÉ com Remotion: priorizar kinetic typography sobre motion 
 - [15 Best Types of Motion Graphics — Vidico](https://vidico.com/news/types-of-motion-graphics/)
 - [Motion Graphics Video Trends — Filmbaker](https://www.filmbaker.com/blog/motion-graphics-video-trends-for-2024)
 - [Qual o preço de uma animaçêo motion graphic — KOP Animado](https://www.kopanimado.com.br/qual-o-preco-de-uma-animacao-motion-graphic)
-- [Quanto Custa um Vídeo Institucional — CARCKHÉtika](https://cARCKHÉtika.com.br/quanto-custa-um-video-institucional/)
+- [Quanto Custa um Vídeo Institucional — CARCKHÉtika](https://linnoff88-dev.github.io/arckhe-ai/)
 - [How to Plan a Motion Graphics Project — Milanote](https://milanote.com/guide/motion-graphics-pre-production)
 - [Animation Process Step-by-Step — Yansmedia](https://www.yansmedia.com/blog/animation-process-step-by-step-guide)
 - [Streamline Video Production with React and Remotion — Qubika](https://qubika.com/blog/dynamic-video-creation-react-remotion/)
