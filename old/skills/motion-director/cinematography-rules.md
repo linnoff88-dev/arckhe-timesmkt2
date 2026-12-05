@@ -1,4 +1,4 @@
-# CARCKHÉtography Rules — Motion Director
+# Cinematography Rules — Motion Director
 
 Referência técnica de movimentaçêo de câmera para vídeos de marketing curtos (10–30s).
 

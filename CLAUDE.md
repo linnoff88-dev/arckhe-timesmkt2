@@ -237,7 +237,7 @@ Typical Output: `<project_dir>/outputs/<task_name>_<date>/video/ad_pro.mp4`
 
 Skill: `skills/video-art-direction/SKILL.md`
 
-Provides 12 visual style presets (cARCKHÉtic, editorial, bold, minimal, etc.) defining color palettes, typography, transitions, and mood. Applied by both Video Quick and Video Pro agents.
+Provides 12 visual style presets (cinematic, editorial, bold, minimal, etc.) defining color palettes, typography, transitions, and mood. Applied by both Video Quick and Video Pro agents.
 
 ---
 
