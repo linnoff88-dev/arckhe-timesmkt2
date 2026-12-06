@@ -1,4 +1,4 @@
-[![arckhe-timesmkt2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-timesmkt2/)
+[![arckhe-timesmkt2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-timesmkt2/guia/)
 
 # ITAGMKT v4.2.6
 
